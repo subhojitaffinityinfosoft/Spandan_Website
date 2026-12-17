@@ -13,7 +13,6 @@ export default function AboutSection() {
     particular_unit_master_dtls ? <section className="w-full bg-[#ffffff] py-16">
       {/* Container with side spacing */}
       <div className="max-w-7xl mx-auto px-6 lg:px-12">
-        
         {/* Title */}
         <div className="text-center mb-12">
           <h3 className="text-3xl md:text-5xl font-semibold text-[#0b2a5b]">
