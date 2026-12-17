@@ -135,20 +135,29 @@ const units: Unit[] = useMemo(() => {
             );
 
             return (
-              <div
-                key={item.id}
-                className="
-                  group
-                  bg-white
-                  rounded-xl
-                  overflow-hidden
-                  transition-all
-                  duration-500
-                  ease-[cubic-bezier(0.22,1,0.36,1)]
-                  hover:-translate-y-2
-                  hover:shadow-xl
-                "
-              >
+              // <div
+              //   key={item.id}
+              //   className="
+              //     group
+              //     bg-white
+              //     rounded-xl
+              //     overflow-hidden
+              //     transition-all
+              //     duration-500
+              //     ease-[cubic-bezier(0.22,1,0.36,1)]
+              //     hover:-translate-y-2
+              //     hover:shadow-xl
+              //   "
+              // >
+                <Link
+                  key={item.id}
+                  href={`/${targetRoute}/${item.unit_name
+                    ?.replace("-", "")
+                    .trim()
+                    .replace(/\s+/g, "-")
+                    .toLowerCase()}/${encrypt_id}`}
+                  className="block group bg-white rounded-xl overflow-hidden transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-2 hover:shadow-xl"
+                >
 
                 {/* =========================
                     IMAGE SECTION
@@ -318,7 +327,8 @@ const units: Unit[] = useMemo(() => {
                     </span>
                   </Link>
                 </div>
-              </div>
+              {/* </div> */}
+              </Link>
             );
           })}
 

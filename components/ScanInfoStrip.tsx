@@ -1,9 +1,16 @@
 "use client";
 
 import { motion } from "framer-motion";
+// import {
+//   IconClock,
+//   IconCurrencyRupee,
+//   IconFileDescription,
+//   IconScan,
+//   IconShieldCheck,
+// } from "@tabler/icons-react";
+
 import {
   IconClock,
-  IconCurrencyRupee,
   IconFileDescription,
   IconScan,
   IconShieldCheck,
@@ -44,12 +51,12 @@ const defaultItems: ScanInfoItem[] = [
     icon: IconFileDescription,
     variant: "primary",
   },
-  {
-    label: "Price",
-    value: "₹275",
-    icon: IconCurrencyRupee,
-    variant: "warning",
-  },
+  // {
+  //   label: "Price",
+  //   value: "₹275",
+  //   icon: IconCurrencyRupee,
+  //   variant: "warning",
+  // },
   {
     label: "Radiation Risk",
     value: "Low",
@@ -141,7 +148,7 @@ export default function ScanInfoStrip({
 
             lg:grid-cols-3
 
-            xl:grid-cols-5
+            xl:grid-cols-4
             xl:divide-y-0
           "
         >

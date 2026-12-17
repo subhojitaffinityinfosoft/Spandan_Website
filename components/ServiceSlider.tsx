@@ -74,16 +74,18 @@ const firstSegment = pathname.split('/')[1];
                       <div className="absolute inset-0 bg-gradient-to-br from-primary/0 via-transparent to-primary/5 opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
 
                       {/* Image Circle */}
-                      <div className="relative w-20 h-20 rounded-2xl overflow-hidden mb-6 bg-[#f8fafc] shadow-inner p-1 group-hover:scale-105 transition-transform duration-500">
-                        <div className="relative w-full h-full rounded-xl overflow-hidden">
+                      <div className="relative w-full h-48 rounded-2xl overflow-hidden mb-6 bg-[#f8fafc] group-hover:scale-[1.02] transition-transform duration-500">
+                      {/* <div className="relative w-20 h-20 rounded-2xl overflow-hidden mb-6 bg-[#f8fafc] shadow-inner p-1 group-hover:scale-105 transition-transform duration-500">
+                        <div className="relative w-full h-full rounded-xl overflow-hidden"> */}
                           <Image
                             src={imageUrl}
                             alt={title}
                             fill
                             unoptimized={true}
+                            sizes="(max-width: 768px) 100vw, 33vw"
                             className="object-cover"
                           />
-                        </div>
+                        {/* </div> */}
                       </div>
 
                       {/* Content */}

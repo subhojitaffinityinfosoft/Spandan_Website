@@ -11,14 +11,24 @@ export default function UnitDetailsCard({ item, isAvailable = true, activeStateN
             item.id === 6 ? "diagnostic" :
                 item.id === 7 ? "ppp" :
                     "category"; // Fallback just in case
+         
+    const detailUrl = `/${basePath}/${item.type?.trim().replace(/\s+/g, "-").toLowerCase()}/${encryptedId}`;                
                     
     return (
-        <div className={`group rounded-3xl p-5 overflow-hidden transition-all duration-500 ${
-            !isAvailable 
-                ? "opacity-60 grayscale pointer-events-none cursor-not-allowed bg-gray-100/80" 
-                : "bg-background hover:shadow-xl hover:-translate-y-2"
-        }`}>
-
+        // <div className={`group rounded-3xl p-5 overflow-hidden transition-all duration-500 ${
+        //     !isAvailable 
+        //         ? "opacity-60 grayscale pointer-events-none cursor-not-allowed bg-gray-100/80" 
+        //         : "bg-background hover:shadow-xl hover:-translate-y-2"
+        // }`}>
+        <Link
+            href={detailUrl}
+            aria-disabled={!isAvailable}
+            tabIndex={!isAvailable ? -1 : undefined}
+            className={`block group rounded-3xl p-5 overflow-hidden transition-all duration-500 ${!isAvailable
+                    ? "opacity-60 grayscale pointer-events-none cursor-not-allowed bg-gray-100/80"
+                    : "bg-background hover:shadow-xl hover:-translate-y-2"
+                }`}
+        >
             {/* ================= IMAGE ================= */}
             <div className="relative w-full aspect-[16/10] overflow-hidden rounded-2xl">
 
@@ -101,7 +111,8 @@ export default function UnitDetailsCard({ item, isAvailable = true, activeStateN
                 </p>
 
                 <Link
-                    href={`/${basePath}/${item.type?.trim().replace(/\s+/g, "-").toLowerCase()}/${encryptedId}`}
+                    href={detailUrl}
+                    // href={`/${basePath}/${item.type?.trim().replace(/\s+/g, "-").toLowerCase()}/${encryptedId}`}
                     className="relative overflow-hidden inline-flex items-center gap-3 border border-foreground/30 rounded-full px-6 py-3 text-sm group/btn"
                 >
 
@@ -128,7 +139,7 @@ export default function UnitDetailsCard({ item, isAvailable = true, activeStateN
                     ></span>
 
                     <span className="relative z-10 flex items-center gap-2 group-hover/btn:text-background transition-colors duration-300">
-                        Explore More
+                        Explore More 
                         <IconArrowRight size={16} />
                     </span>
 
@@ -136,6 +147,7 @@ export default function UnitDetailsCard({ item, isAvailable = true, activeStateN
 
             </div>
 
-        </div>
+        {/* </div> */}
+        </Link>
     );
 }
