@@ -1,0 +1,18 @@
+User-agent: GPTBot
+Disallow: /
+
+User-agent: ClaudeBot
+Disallow: /
+
+User-agent: Applebot
+Disallow: /
+
+User-agent: *
+Allow: /
+Disallow: /api/
+Disallow: /main/
+Disallow: /sign-in
+Disallow: /payment-status/
+Disallow: /Discharge/
+Disallow: /Patient/
+Crawl-delay: 10
